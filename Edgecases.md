@@ -1,6 +1,6 @@
 ## Multiple lifetime registration
 
-AutoRegisterInject will not allow multiple lifetime registration on the same time. ARI will select the first registration lifetime it finds on a type to generate the registration statement.
+AutoRegisterInject will not allow multiple lifetime registration on the same type. ARI will select the first registration lifetime it finds on a type to generate the registration statement.
 
 ```cs
 [RegisterScoped, RegisterSingleton]
@@ -27,6 +27,8 @@ will result in
 ```cs
 serviceCollection.AddSingleton<Foo>();
 ```
+
+### Partial class exception
 
 In the unlikely event you ***do*** wish to register the same type as multiple lifetimes, `Foo` can be made partial with each partial declaration having its own registration.
 
