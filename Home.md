@@ -27,7 +27,7 @@ AutoRegisterInject should be installed into every project where you wish to use 
 
 ### Getting started
 
-Classes should be decorated with one of three attributes:
+Classes should be decorated with one of four attributes:
 - `[RegisterScoped]`
 - `[RegisterSingleton]`
 - `[RegisterTransient]`
