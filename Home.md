@@ -1,4 +1,4 @@
-**AutoRegisterInject**, also referred to as ARI (pronounced AH-REE), is a C# source generator to automatically register types with Microsoft's Dependency Injection container based on one of three attributes.
+**AutoRegisterInject**, also referred to as ARI (pronounced AH-REE), is a C# source generator to automatically register types with Microsoft's Dependency Injection container based on one of four attributes.
 
 ```cs
 [RegisterScoped]
@@ -31,6 +31,7 @@ Classes should be decorated with one of three attributes:
 - `[RegisterScoped]`
 - `[RegisterSingleton]`
 - `[RegisterTransient]`
+- `[RegisterHostedService]`
 
 Register a class:
 
@@ -54,6 +55,19 @@ serviceCollection.BuildServiceProvider();
 ```
 
 You can now inject `Foo` as a dependency and have this resolved as scoped.
+
+Alternatively, you can register hosted services by:
+
+```cs
+[RegisterHostedService]
+class Foo;
+```
+
+and get:
+
+```cs
+serviceCollection.AddHostedService<Foo>();
+```
 
 ### Register as interface
 
